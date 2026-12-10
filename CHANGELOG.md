@@ -33,6 +33,9 @@
 - Builds with Apache Thrift 0.24.0, which fixes GHSA-6h9h-5c4r-fqgf and GHSA-8wv5-x4w7-5gww. The
   lakehouse engine uses it to read Parquet metadata.
 
+- Builds with OpenTelemetry 1.47.0, which fixes GO-2026-6975 in baggage parsing and GO-2026-6974 in
+  span and log attribute truncation.
+
 ## v0.7.0
 
 ### Added
