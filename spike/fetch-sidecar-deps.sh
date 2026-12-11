@@ -67,7 +67,11 @@ lib)
   *) echo "fetch-sidecar-deps: no pinned digest for $NAME" >&2; exit 1 ;;
   esac
   fetch "https://github.com/duckdb/duckdb/releases/download/$VERSION/$NAME" "$DEST/$NAME" "$WANT"
-  unzip -q -o "$DEST/$NAME" -d "$DEST"
+  case "$NAME" in
+  # Windows runners may have no unzip; the system tar.exe reads zip files.
+  *-windows-*) "$(cygpath -S)/tar.exe" -xf "$DEST/$NAME" -C "$DEST" ;;
+  *) unzip -q -o "$DEST/$NAME" -d "$DEST" ;;
+  esac
   ;;
 ext)
   for ext in iceberg httpfs; do
