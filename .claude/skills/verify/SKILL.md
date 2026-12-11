@@ -15,7 +15,7 @@ All state is synthetic and lives in a fresh temp dir; nothing touches `./data`,
 your real `DOLMEN_*` env, or a downloaded embedding model.
 
 - Go: at least the version in `go.mod`, with automatic toolchain selection for dependencies. No cgo (`CGO_ENABLED=0` for builds).
-- Vulnerability scans: use a patched Go toolchain and source-run `go run golang.org/x/vuln/cmd/govulncheck@latest ./...` if the installed scanner was built with an older Go parser. The Go 1.27 standard-library certificate advisory requires 1.27.3 or later.
+- Vulnerability scans: use a patched Go toolchain and source-run `go run golang.org/x/vuln/cmd/govulncheck@latest ./...` if the installed scanner was built with an older Go parser. Standard-library advisories need at least Go 1.26.12, or 1.27.5 on the 1.27 line.
 - The graph schema-discovery proof needs Python `jsonschema` with `Draft202012Validator`: check with `python3 -c "from jsonschema import Draft202012Validator"`. If missing, install `jsonschema` in a disposable virtual environment and activate it before running the scripts; no Go dependency is added.
 - macOS: resolve the temp dir before running Go tests, or three root-package
   symlink tests fail spuriously (see CLAUDE.md):

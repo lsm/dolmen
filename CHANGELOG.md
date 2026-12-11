@@ -28,7 +28,9 @@
   as SQLite does, so an oversized file or a `copy_from` naming no readable file is refused instead
   of answering `updated: 0`.
 
-- Builds with Go 1.26.11, which fixes GO-2026-6809 in `crypto/x509` and GO-2026-6859 in `net/http`.
+- Builds with Go 1.26.12 and `golang.org/x/net` 0.64.0, which fix GO-2026-6809 in `crypto/x509`,
+  GO-2026-7039 in `mime/multipart`, and GO-2026-6859, GO-2026-7037, GO-2026-7049, GO-2026-7051 and
+  GO-2026-7052 in `net/http`.
 
 - Builds with Apache Thrift 0.24.0, which fixes GHSA-6h9h-5c4r-fqgf and GHSA-8wv5-x4w7-5gww. The
   lakehouse engine uses it to read Parquet metadata.
